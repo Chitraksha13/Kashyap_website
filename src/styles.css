@@ -681,8 +681,9 @@ h3 {
 
 .btn:hover {
   transform: translateY(-2px);
-  background: rgba(110, 180, 255, 0.28);
-  border-color: #6eb4ff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
 }
 
 .btn.primary {
@@ -1295,3 +1296,43 @@ h3 {
 @keyframes wag { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
 @media (prefers-reduced-motion: reduce) { .walker .tail { animation: none; } }
 @media (max-width: 480px) { .walker { display: none; } }
+
+/* ---------- Welcome screen: outside the gallery ---------- */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: transparent;
+  color: #141414;
+  overflow: hidden;
+}
+.welcome-world { position: absolute; inset: 0; }
+.welcome svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* the doorway grows until the gallery behind it fills the screen */
+.welcome.zoom .welcome-world { animation: welcome-zoom 1.3s cubic-bezier(0.6, 0, 0.9, 0.4) forwards; }
+@keyframes welcome-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(40); }
+}
+.welcome-fig { color: #141414; transition: color 0.5s; }
+.welcome.blue .welcome-fig { color: var(--accent); }
+.welcome-door { transform-box: fill-box; transform-origin: left center; transition: transform 0.8s ease-in-out; }
+.welcome.open .welcome-door { transform: scaleX(0.12); }
+.welcome-title {
+  position: absolute; left: 0; right: 0; top: 38%; transform: translateY(-50%);
+  text-align: center; z-index: 2; transition: opacity 0.4s;
+}
+.welcome-title h1 {
+  margin: 0; font-family: var(--serif); font-weight: 600; color: #141414;
+  font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.01em;
+}
+.welcome-enter {
+  margin-top: 2.2vh; padding: 6px 12px; border: 0; background: none; cursor: pointer;
+  font: 500 clamp(15px, 1.5vw, 20px) var(--sans); color: #141414; transition: color 0.2s; outline: none;
+}
+.welcome-enter:hover, .welcome-enter:focus-visible { color: var(--accent); }
+.welcome.entering .welcome-title { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .welcome.zoom .welcome-world { animation: welcome-fade 0.4s forwards; }
+}
+@keyframes welcome-fade { from { opacity: 1; } to { opacity: 0; } }
