@@ -34,7 +34,7 @@ function RoomTitle({ num, title, sub }: { num: string; title: string; sub?: stri
 // A framed piece under its own picture light, with an optional wall label beside it.
 // `shift` moves it up (negative) or down (positive), in vh, so a room can zigzag.
 // `ft` sets the frame's top edge (vh from the top of the stage) when the piece is not centred.
-function Work({ seed, art, images, ratio, h, variant = 'black', shift = 0, ft, onOpen, onSelect, children }: {
+function Work({ seed, art, images, ratio, h, variant = 'black', shift = 0, ft, swing, onOpen, onSelect, children }: {
   seed: string
   art?: ReactNode
   images?: string[]
@@ -43,6 +43,7 @@ function Work({ seed, art, images, ratio, h, variant = 'black', shift = 0, ft, o
   variant?: FrameVariant
   shift?: number
   ft?: number
+  swing?: boolean
   onOpen?: OpenFn
   onSelect?: () => void
   children?: ReactNode
@@ -59,7 +60,7 @@ function Work({ seed, art, images, ratio, h, variant = 'black', shift = 0, ft, o
       <div className="hang">
         <div className="beam" aria-hidden />
         <div className="lamp" aria-hidden />
-        <Frame variant={variant} onClick={open} label={onSelect ? 'View project' : `Open ${imgs.length} photo${imgs.length > 1 ? 's' : ''}`}>
+        <Frame variant={variant} swing={swing} onClick={open} label={onSelect ? 'View project' : `Open ${imgs.length} photo${imgs.length > 1 ? 's' : ''}`}>
           {imgs.length ? <img className="art" src={imgs[0]} alt="" loading="lazy" /> : (art ?? <Art seed={seed} ratio={ratio} />)}
         </Frame>
       </div>
@@ -96,7 +97,7 @@ export function AboutRoom({ reg }: { reg: Reg }) {
       <RoomTitle num="Room I" title="The Artist" />
       {about.chapters.map((text, i) => (
         <div key={i} className="about-col">
-          <Work seed={`about-${i}`} images={photos[i] ? [photos[i]] : []} ratio={0.8} h={42} variant={i % 2 ? 'steel' : 'black'} ft={13} />
+          <Work seed={`about-${i}`} images={photos[i] ? [photos[i]] : []} ratio={0.8} h={42} variant={i % 2 ? 'steel' : 'black'} ft={13} swing />
           <div className="walltext">
             {text.split(/(?<=[.!?])\s+/).map((sentence) => (
               <p key={sentence}>{sentence}</p>
@@ -162,7 +163,7 @@ export function PhotosRoom({ reg, onOpen }: { reg: Reg; onOpen: OpenFn }) {
             <div className="col-frames">
               {col.map((i) => (
                 <div key={i} className="cell" style={css({ '--r': ratios[i % ratios.length] })}>
-                  <Frame variant={i % 3 === 0 ? 'canvas' : i % 3 === 1 ? 'black' : 'steel'} onClick={photos.length ? () => onOpen(photos, i) : undefined} label={`Open photo ${i + 1}`}>
+                  <Frame swing variant={i % 3 === 0 ? 'canvas' : i % 3 === 1 ? 'black' : 'steel'} onClick={photos.length ? () => onOpen(photos, i) : undefined} label={`Open photo ${i + 1}`}>
                     {photos.length ? <img className="art" src={items[i]} alt="" loading="lazy" /> : <Art seed={items[i]} ratio={ratios[i % ratios.length]} />}
                   </Frame>
                 </div>

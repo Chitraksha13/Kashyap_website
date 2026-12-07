@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 // Abstract placeholder art. Every seed gives the same composition, so each piece keeps its look.
 const PALETTE = ['#1f3fbf', '#141414', '#e9e7e0', '#d9a521', '#7f9488', '#8a8d92', '#c8ccd2']
@@ -67,10 +67,14 @@ export function Art({ seed, ratio = 0.8 }: { seed: string; ratio?: number }) {
 
 export type FrameVariant = 'black' | 'steel' | 'canvas'
 
-export function Frame({ children, onClick, label, variant = 'black' }: { children: ReactNode; onClick?: () => void; label?: string; variant?: FrameVariant }) {
+export function Frame({ children, onClick, label, variant = 'black', swing = false }: { children: ReactNode; onClick?: () => void; label?: string; variant?: FrameVariant; swing?: boolean }) {
+  const [swinging, setSwinging] = useState(false)
   const body = <div className="mat">{children}</div>
+  const swingProps = swing
+    ? { onMouseEnter: () => setSwinging(true), onAnimationEnd: () => setSwinging(false) }
+    : {}
   return (
-    <figure className={`frame-art v-${variant}`}>
+    <figure className={`frame-art v-${variant}${swing ? ' swing' : ''}${swinging ? ' is-swinging' : ''}`} {...swingProps}>
       {onClick ? (
         <button className="frame-btn" onClick={onClick} aria-label={label}>
           {body}

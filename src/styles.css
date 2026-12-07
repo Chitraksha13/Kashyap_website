@@ -436,6 +436,21 @@ h3 {
 
 
 
+/* Frames swing from their top edge when the cursor passes over them */
+.frame-art.swing { transform-origin: 50% 0; }
+.frame-art.swing.is-swinging { animation: frame-swing 1.4s ease-out; }
+@keyframes frame-swing {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(4deg); }
+  40% { transform: rotate(-3deg); }
+  60% { transform: rotate(2deg); }
+  80% { transform: rotate(-1deg); }
+  100% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-art.swing.is-swinging { animation: none; }
+}
+
 /* Frames: black, steel, gallery canvas */
 .frame-art {
   margin: 0;
@@ -666,7 +681,8 @@ h3 {
 
 .btn:hover {
   transform: translateY(-2px);
-  background: rgba(194, 84, 59, 0.14);
+  background: rgba(110, 180, 255, 0.28);
+  border-color: #6eb4ff;
 }
 
 .btn.primary {
